@@ -55,9 +55,10 @@ An enterprise-grade, multi-tenant SaaS operations and workflow orchestration pla
 |  - Atomic job claim & state transitions (QUEUED -> COMPLETED)     |
 |  - Execution duration instrumentation & graceful shutdown         |
 +-------------------------------------------------------------------+
+```
 
 Project Structure
-
+```
 modular-ops-platform/
 ├── cypress/
 │   └── e2e/
@@ -87,7 +88,7 @@ modular-ops-platform/
 ├── package.json
 ├── tailwind.config.ts
 └── tsconfig.json
-
+```
 
 Local Setup & Installation
 1. Prerequisites
@@ -143,7 +144,7 @@ MEMBER	member@acme-ops.io	MemberPass123!	  Acme Global Operations	Read-only acce
 ```
 
 A second tenant (Northwind Logistics, region eu-central-1) is also provisioned to demonstrate instant tenant context switching and row-level data isolation.
-
+```
 API Endpoints Overview
 
 Method	       Endpoint	        Auth / Permission	   Description
@@ -161,7 +162,7 @@ POST	/api/workflows/	       workflow:trigger	         Enqueues an asynchronous b
 GET	/api/jobs	         job:read	         Lists background worker execution logs for active tenant
 
 GET	/api/health	         Public	                 Verifies API and PostgreSQL database connectivity
-
+```
 Running End-to-End Tests & Production Build
 With npm run dev and npm run worker running:
 
