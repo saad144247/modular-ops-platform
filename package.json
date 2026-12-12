@@ -1,0 +1,44 @@
+{
+  "name": "modular-multi-tenant-ops-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:migrate": "node -e \"const { Pool } = require('pg'); const fs = require('fs'); const path = require('path'); require('dotenv').config(); (async () => { const pool = new Pool({ connectionString: process.env.DATABASE_URL }); const sql = fs.readFileSync(path.join(process.cwd(), 'db/migrations/001_init_multi_tenant_ops.sql'), 'utf8'); await pool.query(sql); console.log('Migration applied successfully.'); await pool.end(); })().catch((err) => { console.error(err); process.exit(1); });\"",
+    "db:seed": "npx tsx db/seed.ts",
+    "worker": "npx tsx src/workers/background-worker.ts",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
+  },
+  "dependencies": {
+    "@radix-ui/react-select": "^2.2.2",
+    "@radix-ui/react-slot": "^1.1.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^16.4.7",
+    "jose": "^5.9.6",
+    "lucide-react": "^0.468.0",
+    "next": "15.1.6",
+    "pg": "^8.13.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "tailwind-merge": "^2.6.0",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.7.1",
+    "cypress": "^13.17.0",
+    "eslint": "^9.18.0",
+    "eslint-config-next": "15.1.6",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  }
+}
