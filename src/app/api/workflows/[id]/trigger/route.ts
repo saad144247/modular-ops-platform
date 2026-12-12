@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { dbPool } from "@/lib/db";
 import { HttpAuthError, resolveTenantAuthContext } from "@/lib/middleware-context";
 import { assertPermission } from "@/lib/rbac";
-import { enqueueWorkflowJob } from "@/lib/job-runner";
+import { enqueueWorkflowJob, processNextQueuedJob } from "@/lib/job-runner";
 
 export async function POST(
   req: NextRequest,
@@ -31,7 +31,17 @@ export async function POST(
       [authCtx.tenantId, authCtx.userId, authCtx.role, job.id]
     );
 
-    return NextResponse.json({ job }, { status: 202 });
+    let finalJob = job;
+    try {
+      const ran = await processNextQueuedJob();
+      if (ran) {
+        finalJob = ran;
+      }
+    } catch {
+      // Keep enqueued job if inline execution is not available
+    }
+
+    return NextResponse.json({ job: finalJob }, { status: 202 });
   } catch (err) {
     if (err instanceof HttpAuthError) {
       return NextResponse.json({ error: err.message }, { status: err.statusCode });
