@@ -23,7 +23,7 @@ async function seed(): Promise<void> {
     throw new Error("DATABASE_URL is not configured.");
   }
 
-  const pool = new Pool({ connectionString });
+  const pool = new Pool({ connectionString, ssl: /supabase\.com|pooler\.supabase|sslmode=require/i.test(connectionString) ? { rejectUnauthorized: false } : undefined });
 
   try {
     await pool.query("BEGIN");

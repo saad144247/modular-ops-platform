@@ -11,11 +11,14 @@ function createPool(): Pool {
     throw new Error("Missing DATABASE_URL environment variable.");
   }
 
+  const needsSsl = /supabase\.com|pooler\.supabase|sslmode=require/i.test(connectionString);
+
   return new Pool({
     connectionString,
+    ssl: needsSsl ? { rejectUnauthorized: false } : undefined,
     max: 20,
     idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 3000,
+    connectionTimeoutMillis: 5000,
   });
 }
 
@@ -25,10 +28,6 @@ if (process.env.NODE_ENV !== "production") {
   global.__pgPool = dbPool;
 }
 
-/**
- * Executes a parameterized query with an explicit tenant_id check.
- * Enforces that tenant_id is always passed and bound as a parameter.
- */
 export async function queryWithTenant<T extends QueryResultRow = QueryResultRow>(
   tenantId: string,
   sql: string,
